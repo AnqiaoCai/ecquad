@@ -8,7 +8,7 @@ This is a project building a small dataset in three ways and fit a quadratic reg
 
 ### How to install
 
-You can install package through https://github.com/AnqiaoCai/ecquad.git with installing function
+You can install package through remotes::install_github("AnqiaoCai/ecquad")
 
 ### How to build vignette
 
