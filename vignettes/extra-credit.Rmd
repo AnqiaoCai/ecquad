@@ -42,12 +42,12 @@ ai <- read.csv(system.file("extdata", "ai.csv", package = "ecquad"))
 compare_datasets(data.frame(x = dat$x, y = dat$y1), paper)
 compare_datasets(data.frame(x = dat$x, y = dat$y1), ai)
 ```
-Paper:
-In my first trial, I have one data point that is wrong. It is x = 3.5, y = 3.7. I typed it wrongly, and type it as y = 4.7. Since I can fix the transcription error and the paper can prove it, I change the y to the correct value. 
 
-Report of paper: 
-Before fixing the transcription error, wrong value = 1, largest difference = 1, rmse = 0.1825742
-After fixing the transcription error, wrong value = 0, largest difference = 0, rmse = 0
+Paper: At first, I have one data point that is wrong. It is x = 3.5, y = 3.7. I typed it wrongly, and type it as y = 4.7. Since I can fix the transcription error and the paper can prove it, I change the y to the correct value.
+
+Report of paper: Before fixing the transcription error, wrong value = 1, largest difference = 1, rmse = 0.1825742 After fixing the transcription error, wrong value = 0, largest difference = 0, rmse = 0
+
+Report of AI: All the results are NA
 
 Option B:
 
@@ -64,10 +64,11 @@ There is no error for the OPTION A after correcting the transcription. However, 
 ```{r fit}
 res <- fit_quad(transform(paper, y1 = y), "y1", beta)
 knitr::kable(res$table, digits = 3)
-knitr::kable(data.frame(estimated = res$sigma_hat, assigned = sigma))
+knitr::kable(data.frame(estimate = res$sigma_hat, assigned = sigma))
 ```
 
 ### A check of the standard errors by the matrix formula
+
 ```{r}
 X <- cbind(1, paper$x, paper$x^2)
 covar <- res$sigma_hat^2 * solve(t(X) %*% X)
@@ -80,6 +81,7 @@ sqrt(diag(covar))
 ```{r}
 summary(res$fit)
 ```
+
 Through comparing the results, we can see that the square roots of its diagonal equal the standard errors from summary(lm)
 
 ## 5. Overlay
@@ -89,25 +91,22 @@ plot_overlay(transform(paper, y1 = y), res$fit, beta)
 curve_table(res$fit, seq(-7, 7, by = 1))   # draw these points on your paper
 ```
 
-
-
-
-
 ### residual plot
+
 ```{r }
 plot(res$fit,1)
 ```
-
-
 
 ## 6. Do the standard errors mean what we say?
 
 ```{r mc, cache = TRUE}
 knitr::kable(mc_check(beta, x, sigma, nrep = 1000), digits = 3)
 ```
+
 From the result, we can see that estimate close to the average reported standard error, and around 95% interval covers the truth.
 
 ### refit
+
 ```{r}
 res_refit <- fit_quad(dat, "y", beta)
 knitr::kable(res_refit$table, digits = 2)
@@ -116,19 +115,25 @@ knitr::kable(res_refit$table, digits = 2)
 ```{r}
 knitr::kable(res$table, digits = 2)
 ```
+
 For the first two decimals, the estimates and SE are not changed.
 
 ## 7. Reflection
 
+Q1: I think the intervals cover the true coefficeints. From the result, b0 has true coefficient 1.0 and confidence interval(-0.033,2.126). B1 has true coefficient 0.2 and confidence interval(0.025, 0.361). B2 has true coefficient 0.4 and confidence interval(0.359, 0.445). These interval all cover the true value. I do not expect them to every time. Since the confidence interval is 95% confidence interval, this means that if we do the trials for many times, we can have 95% probability of covering the true value. However, 95% confidence interval cannot be used to prove 100% probability of covering the true value. Also, the monte carlo results are close to 95% instead of 100%.
 
+Q2: I think transcription has the most error. From the result of compare_datasets(), AI transcription cannot recognize some points and retrun NA. The standard errors are unchanged after rounding. My initial plotting only has one error(n_wrong = 0, rmse = 0).
 
+```{r}
+cov2cor(vcov(res$fit))
+```
 
+Q3: The estimates of intercept and I(x\^2) are strongly correlated. The coeffiecient is -0.7442493, which suggests that they are negatively strong correlated. I guess they can couterbalance each other so they are strong correlated.
 
-
-
-
+Q4:According to my option B, the AI get wrong. It cannot recognize some of the dots and return NA values, which makes the further analysis become harder. I can find the mistakes through comparing AI transcriptions with dots on paper.
 
 ## AI USE
+
 AI Plot:
 
 Model: GPT 6

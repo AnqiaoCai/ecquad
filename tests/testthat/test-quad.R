@@ -18,3 +18,21 @@ test_that("standard errors match the matrix formula", {
   se <- fit$sigma_hat * sqrt(diag(solve(crossprod(X))))
   expect_equal(fit$table$se, unname(se), tolerance = 1e-8)
 })
+
+# test
+
+test_that("check my own csv", {
+  paper <- read.csv(system.file("extdata", "typed.csv", package = "ecquad"))
+  a <- read.csv(system.file("extdata", "ai.csv", package = "ecquad"))
+  
+  expect_equal(nrow(a),30)
+  expect_equal(nrow(paper),30)
+  expect_equal(length(unique(a$x)),30)
+  expect_equal(length(unique(paper$x)),30)
+  
+})
+
+
+
+
+
