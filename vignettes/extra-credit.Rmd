@@ -35,12 +35,29 @@ knitr::kable(dat[, c("x", "y1")])   # the 30 (x, y) pairs to plot by hand
 
 ```{r import}
 ## Option A: typed by hand from your paper
-## paper <- read.csv(system.file("extdata", "typed.csv", package = "ecquad"))
+paper <- read.csv(system.file("extdata", "typed.csv", package = "ecquad"))
 ## Option B: transcribed by an AI from your photo (record the tool and prompt)
-## ai <- read.csv(system.file("extdata", "ai.csv", package = "ecquad"))
-paper <- data.frame(x = dat$x, y = dat$y1)   # placeholder: replace with your import
+ai <- read.csv(system.file("extdata", "ai.csv", package = "ecquad"))
+##paper <- data.frame(x = dat$x, y = dat$y1)   # placeholder: replace with your import
 compare_datasets(data.frame(x = dat$x, y = dat$y1), paper)
+##compare_datasets(data.frame(x = dat$x, y = dat$y1), ai)
 ```
+Paper:
+In my first trial, I have one data point that is wrong. It is x = 3.5, y = 3.7. I typed it wrongly, and type it as y = 4.7. Since I can fix the transcription error and the paper can prove it, I change the y to the correct value. 
+
+Report of paper: 
+Before fixing the transcription error, wrong value = 1, largest difference = 1, rmse = 0.1825742
+After fixing the transcription error, wrong value = 0, largest difference = 0, rmse = 0
+
+
+
+Option B:
+
+Model: GPT 6
+
+Prompt: This is a photo of graph paper. The x axis has 1 cm per unit and the y axis has 1 cm per unit; the grid lines are 1 mm. For each of these 30 x values: [list], read the y coordinate of the plotted point to the nearest 0.1 and return a CSV with columns x and y. If a point is missing or ambiguous, put NA. Use the green dots
+
+
 
 ## 4. Fit
 
@@ -66,3 +83,10 @@ knitr::kable(mc_check(beta, x, sigma, nrep = 1000), digits = 3)
 ## 7. Reflection
 
 Write 150-300 words (see the assignment).
+
+## AI USE
+Plot:
+
+Model: GPT 6
+
+Prompt: This is a photo of graph paper. The x axis has 1 cm per unit and the y axis has 1 cm per unit; the grid lines are 1 mm. For each of these 30 x values: [list], read the y coordinate of the plotted point to the nearest 0.1 and return a CSV with columns x and y. If a point is missing or ambiguous, put NA. Use the green dots
